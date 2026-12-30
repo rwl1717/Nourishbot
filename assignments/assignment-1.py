@@ -63,18 +63,32 @@ def generate_model_response(encoded_image, user_query, assistant_prompt="You are
     #     2. An image_url object with the base64-encoded image
     
     messages = [
-        # Your code here
+        {
+            "role": "user", 
+            "content": [
+                {
+                    "type": "text",
+                    "text": assistant_prompt + user_query
+                },
+                {
+                    "type": "image_url",
+                    "image_url": {
+                        "url": "data:image/jpeg;base64," + encoded_image,
+                    }
+                }
+            ]
+        }
     ]
     
     # TODO: Step 2 - Send the request to the model
     # Use model.chat() with the messages parameter
     
-    response = None  # Replace with actual API call
+    response = model.chat(messages=messages)
     
     # TODO: Step 3 - Extract and return the response content
     # The response format is: response['choices'][0]['message']['content']
     
-    return None  # Replace with extracted response
+    return response['choices'][0]['message']['content']  # Replace with extracted response
 
 
 # ============================================
@@ -88,10 +102,10 @@ print("="*50)
 # Test 1: Basic Image Description
 print("\n=== Test 1: Basic Image Description ===")
 # TODO: Input the approriate query for this test
-test1_query = ""
+test1_query = "Describe this image"
 # TODO: Call generate_model_response with encoded_images[0] and test1_query
 # Store result in test1_response
-test1_response = None  # Replace with function call
+test1_response = generate_model_response(encoded_images[0], test1_query)  # Replace with function call
 
 print(f"Query: {test1_query}")
 print(f"Response: {test1_response}\n")
@@ -99,9 +113,9 @@ print(f"Response: {test1_response}\n")
 # Test 2: Specific Object Detection
 print("=== Test 2: Specific Object Detection ===")
 # TODO: Input the approriate query for this test
-test2_query = ""
+test2_query = "What is the person wearing?"
 # TODO: Call generate_model_response with encoded_images[1] and test2_query
-test2_response = None  # Replace with function call
+test2_response = generate_model_response(encoded_images[1], test2_query)  # Replace with function call
 
 print(f"Query: {test2_query}")
 print(f"Response: {test2_response}\n")
@@ -109,9 +123,9 @@ print(f"Response: {test2_response}\n")
 # Test 3: Scene Analysis
 print("=== Test 3: Scene Analysis ===")
 # TODO: Input the approriate query for this test
-test3_query = ""
+test3_query = "What weather condition is shown in this image?"
 # TODO: Call generate_model_response with encoded_images[2] and test3_query
-test3_response = None  # Replace with function call
+test3_response = generate_model_response(encoded_images[2], test3_query)  # Replace with function call
 
 print(f"Query: {test3_query}")
 print(f"Response: {test3_response}\n")
@@ -119,9 +133,9 @@ print(f"Response: {test3_response}\n")
 # Test 4: Text Recognition
 print("=== Test 4: Text Recognition ===")
 # TODO: Input the approriate query for this test
-test4_query = ""
+test4_query = "What is the serving size listed on this label?"
 # TODO: Call generate_model_response with encoded_images[3] and test4_query
-test4_response = None  # Replace with function call
+test4_response = generate_model_response(encoded_images[3], test4_query)  # Replace with function call
 
 print(f"Query: {test4_query}")
 print(f"Response: {test4_response}\n")
