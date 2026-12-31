@@ -2,6 +2,9 @@ import os
 import yaml
 from crewai import Agent, Crew, Process, Task
 from crewai.project import CrewBase, agent, crew, task
+from assignments.tools import(
+    TitleCaser,
+)
 
 # Path to the config directory
 CONFIG_DIR = os.path.join(os.path.dirname(__file__), "config")
@@ -39,6 +42,7 @@ class BaseBookBuddyCrew:
         # Create an Agent using self.agents_config["tagline_writer_agent"]
         return Agent(
             config=self.agents_config["tagline_writer_agent"],
+            tools=[TitleCaser.enforce],
             allow_delegation=False,
             verbose=True
         )

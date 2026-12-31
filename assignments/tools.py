@@ -11,5 +11,8 @@ class TitleCaser:
         """
         # TODO: Implement a basic Title Case transformation
         # Instruction: Split on spaces, capitalize each word, join with spaces, return.
-        raise NotImplementedError
+        if not text or text.strip() == "":
+            return ""
+        words = text.split()
+        return " ".join(w.capitalize() for w in words)
 
