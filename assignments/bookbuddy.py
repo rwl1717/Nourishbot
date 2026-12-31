@@ -15,7 +15,11 @@ class BaseBookBuddyCrew:
         self.blurb = blurb
 
         # TODO: Load agents.yaml into self.agents_config
+        with open(self.agents_config_path, 'r') as f:
+            self.agents_config = yaml.safe_load(f)
         # TODO: Load tasks.yaml into self.tasks_config
+        with open(self.tasks_config_path, 'r') as f:
+            self.tasks_config = yaml.safe_load(f)
 
     # --------------------
     # Agents
@@ -24,12 +28,16 @@ class BaseBookBuddyCrew:
     @agent
     def genre_detector_agent(self) -> Agent:
         # TODO: Create an Agent using self.agents_config["genre_detector_agent"]
-        pass
+        return Agent(
+            config=self.agents_config["genre_detector_agent"]
+        )
 
     @agent
     def tagline_writer_agent(self) -> Agent:
         # TODO: Create an Agent using self.agents_config["tagline_writer_agent"]
-        pass
+        return Agent(
+            config=self.agents_config["tagline_writer_agent"]
+        )
 
     # --------------------
     # Tasks
@@ -38,12 +46,25 @@ class BaseBookBuddyCrew:
     @task
     def detect_genre_task(self) -> Task:
         # TODO: Create a Task using self.tasks_config["detect_genre_task"]
-        pass
+        task_config = self.tasks_config["detect_genre_task"]
+
+        return Task(
+            description=task_config['description'],
+            agent=self.genre_detector_agent(),
+            expected_output=task_config['expected_output']
+        )
+
 
     @task
     def write_tagline_task(self) -> Task:
         # TODO: Create a Task using self.tasks_config["write_tagline_task"]
-        pass
+        task_config = self.tasks_config["write_tagline_task"]
+
+        return Task(
+            description=task_config['description'],
+            agent=self.tagline_writer_agent(),
+            expected_output=task_config['expected_output']
+        )
 
 # --------------------
 # Crew Assembly
