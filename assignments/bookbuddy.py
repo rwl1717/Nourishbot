@@ -14,10 +14,10 @@ class BaseBookBuddyCrew:
     def __init__(self, blurb: str):
         self.blurb = blurb
 
-        # TODO: Load agents.yaml into self.agents_config
+        # Load agents.yaml into self.agents_config
         with open(self.agents_config_path, 'r') as f:
             self.agents_config = yaml.safe_load(f)
-        # TODO: Load tasks.yaml into self.tasks_config
+        # Load tasks.yaml into self.tasks_config
         with open(self.tasks_config_path, 'r') as f:
             self.tasks_config = yaml.safe_load(f)
 
@@ -27,16 +27,20 @@ class BaseBookBuddyCrew:
 
     @agent
     def genre_detector_agent(self) -> Agent:
-        # TODO: Create an Agent using self.agents_config["genre_detector_agent"]
+        # Create an Agent using self.agents_config["genre_detector_agent"]
         return Agent(
-            config=self.agents_config["genre_detector_agent"]
+            config=self.agents_config["genre_detector_agent"],
+            allow_delegation=False,
+            verbose=True
         )
 
     @agent
     def tagline_writer_agent(self) -> Agent:
-        # TODO: Create an Agent using self.agents_config["tagline_writer_agent"]
+        # Create an Agent using self.agents_config["tagline_writer_agent"]
         return Agent(
-            config=self.agents_config["tagline_writer_agent"]
+            config=self.agents_config["tagline_writer_agent"],
+            allow_delegation=False,
+            verbose=True
         )
 
     # --------------------
@@ -45,7 +49,7 @@ class BaseBookBuddyCrew:
 
     @task
     def detect_genre_task(self) -> Task:
-        # TODO: Create a Task using self.tasks_config["detect_genre_task"]
+        # Create a Task using self.tasks_config["detect_genre_task"]
         task_config = self.tasks_config["detect_genre_task"]
 
         return Task(
@@ -57,7 +61,7 @@ class BaseBookBuddyCrew:
 
     @task
     def write_tagline_task(self) -> Task:
-        # TODO: Create a Task using self.tasks_config["write_tagline_task"]
+        # Create a Task using self.tasks_config["write_tagline_task"]
         task_config = self.tasks_config["write_tagline_task"]
 
         return Task(
@@ -74,8 +78,22 @@ class BaseBookBuddyCrew:
 class BookBuddyCrew(BaseBookBuddyCrew):
     @crew
     def crew(self) -> Crew:
-        # TODO: Assemble agents and tasks in sequential order
-        pass
+        # Assemble agents and tasks in sequential order
+        tasks = [
+            self.detect_genre_task(),
+            self.write_tagline_task()
+        ]
+        agents = [
+            self.genre_detector_agent(),
+            self.tagline_writer_agent()
+        ]
+        return Crew(
+            agents=agents,
+            tasks=tasks,
+            process=Process.sequential,
+            verbose=False
+        )
+
 
 # --------------------
 # Main Execution (tests)
@@ -85,5 +103,13 @@ if __name__ == "__main__":
     print("=== BookBuddyCrew Test Run ===")
     blurb = "A brave knight sets out on a quest to save the kingdom from a dragon."
 
-    # TODO: Instantiate BookBuddyCrew with the blurb
-    # TODO: Run crew.kickoff() with correct input and print results
+    # Instantiate BookBuddyCrew with the blurb
+    crew = BookBuddyCrew(blurb=blurb).crew()
+
+    print("\nRunning crew with sample blurb:")
+    print(f"Blurb: {blurb}\n")
+
+    # Run crew.kickoff() with correct input and print results
+    crew_output = crew.kickoff(inputs={'blurb': blurb})
+
+    print(f"Raw Output: {crew_output}")
