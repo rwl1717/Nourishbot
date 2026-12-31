@@ -127,10 +127,45 @@ class BaseNourishBotCrew:
 @CrewBase
 class NourishBotRecipeCrew(BaseNourishBotCrew):
 
-    ##TODO: Define the agents and tasks for the NourishBotRecipeCrew
+    @crew
+    def crew(self) -> Crew:
+        tasks = [
+            self.ingredient_detection_task(),
+            self.dietary_filtering_task(),
+            self.recipe_suggestion_task()
+        ]
+
+        agents = [
+            self.ingredient_detection_agent(),
+            self.dietary_filtering_agent(),
+            self.recipe_suggestion_agent()
+        ]
+
+        return Crew(
+            agents=agents,
+            tasks=tasks,
+            process=Process.sequential,
+            verbose=True
+        )
+
 
 
 @CrewBase
 class NourishBotAnalysisCrew(BaseNourishBotCrew):
 
-    ## TODO: Define the agents and tasks for the NourishBotAnalysisCrew
+    @crew
+    def crew(self) -> Crew:
+        tasks = [
+            self.nutrient_analysis_task(),
+        ]
+
+        agents = [
+            self.nutrient_analysis_agent(),
+        ]
+
+        return Crew(
+            agents=agents,
+            tasks=tasks,
+            process=Process.sequential,
+            verbose=True
+        )
